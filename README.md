@@ -1,50 +1,36 @@
 <a className="gh-badge" href="https://datahub.io/core/co2-ppm"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-CO2 PPM - Trends in Atmospheric Carbon Dioxide. Data are sourced from the US Government's Earth System Research Laboratory, Global Monitoring Division. Two main series are provided: the Mauna Loa series (which has the longest continuous series since 1958) and a Global Average series (a global average over marine surface sites).
+Monthly and annual atmospheric carbon dioxide concentrations and annual growth rates from NOAA Global Monitoring Laboratory. The two series cover Mauna Loa and the global marine surface average. Concentrations are dry-air mole fractions, expressed as parts per million (ppm).
+
+## What stands out
+
+The Mauna Loa annual mean rose from about 316 ppm in 1959 to 427 ppm in 2025. Exact values are in `data/co2-annmean-mlo.csv`.
 
 ## Data
 
-### Description
+Six CSV files provide monthly means, annual means and annual growth rates for Mauna Loa and the global series. Monthly dates use `YYYY-MM`; annual dates use `YYYY`. Numeric text and precision are preserved from the source. The monthly Mauna Loa columns are Date, Decimal Date, Average, Trend, Number of Days, Standard Deviation and Uncertainty. The global monthly series includes separate uncertainty columns for Average and Trend.
 
-> Data are reported as a dry air mole fraction defined as the number of molecules of carbon dioxide divided by the number of all molecules in air, including CO2 itself, after water vapor has been removed. The mole fraction is expressed as parts per million (ppm). Example: 0.000400 is expressed as 400 ppm.[*][ccgg-trends]
+Negative values in the Mauna Loa monthly ancillary columns are source flags, not physical measurements: `-1` for unavailable daily counts, and negative standard deviations or uncertainties (including `-9.99` and `-0.99`) for unavailable or interpolated observations. These flags are retained verbatim. NOAA says missing months have been interpolated; the early Scripps observations lack daily-count and uncertainty information. The obsolete Interpolated column is no longer supplied by NOAA and is not included.
 
-### Citations
+NOAA notes that the most recent observations are subject to revision. The Mauna Loa series incorporates Scripps Institution of Oceanography observations from March 1958 through April 1974. Following the November 2022 eruption, observations from December 2022 through July 4, 2023 were made at Maunakea; measurements at Mauna Loa resumed in July 2023. See the retained NOAA headers in `archive/` for source notes and citations.
 
-1. *Trends in Atmospheric Carbon Dioxide, Mauna Loa, Hawaii.* Dr. Pieter Tans, NOAA/ESRL (www.esrl.noaa.gov/gmd/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).
-1. *Trends in Atmospheric Carbon Dioxide, Global.* Ed Dlugokencky and Pieter Tans, NOAA/ESRL (www.esrl.noaa.gov/gmd/ccgg/trends/).
+## Source and licence
 
-### Sources
+Data provided by NOAA Global Monitoring Laboratory, Boulder, Colorado, USA. Sources: [Mauna Loa](https://gml.noaa.gov/ccgg/trends/) and [global trends](https://gml.noaa.gov/ccgg/trends/global.html). Each resource in `datapackage.json` links its exact NOAA text download. The downloaded text, including NOAA's citation and methodology notes, is retained in `archive/`.
 
-- Trends in Atmospheric Carbon Dioxide, Mauna Loa, Hawaii: http://www.esrl.noaa.gov/gmd/ccgg/trends/index.html
-- Trends in Atmospheric Carbon Dioxide, Global: http://www.esrl.noaa.gov/gmd/ccgg/trends/global.html
+NOAA's [terms](https://gml.noaa.gov/about/disclaimer.html) state that government-server information is public domain unless annotated otherwise. Acknowledge NOAA and the source contributors; do not imply NOAA endorsement or present this reformatted package as official government material. NOAA's source headers credit the early Mauna Loa observations to Scripps. The package preserves that attribution and the data's informational content.
 
-## Preparation
+## Preparation and upkeep
 
-### Processing
+Updated monthly by `.github/workflows/update.yml`. Run with Python 3 (standard library only):
 
-Run the following script from this directory to download and process the data:
-
-```bash
+```sh
 ./scripts/process.sh
+python3 -m unittest discover -s scripts
 ```
 
-Most likely works for Unix systems only. (Not Windows compatible)
+The script downloads all six text files over HTTPS and checks column counts, numeric syntax, calendar dates, ascending unique dates and nonempty tables before writing any output. The workflow validates CSV values against their schemas and runs the shared DataPressr data gate before committing. A download or validation failure stops the refresh. To rebuild the saved snapshot without network access:
 
-### Resources
-
-The raw data is output to `./tmp`. (Not committed to the repository, you'll have to clone and run locally) The processed data is output to `./data`.
-
-## License
-
-### ODC-PDDL-1.0
-
-This Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: http://www.opendatacommons.org/licenses/pddl/1.0/
-
-### Notes
-
-The [terms of use][gmd] of the source dataset list three specific restrictions on public use of these data:
-
-> The information on government servers are in the public domain, unless specifically annotated otherwise, and may be used freely by the public so long as you do not 1) claim it is your own (e.g. by claiming copyright for NOAA information – see next paragraph), 2) use it in a manner that implies an endorsement or affiliation with NOAA, or 3) modify it in content and then present it as official government material.[*][gmd]
-
-[ccgg-trends]: http://www.esrl.noaa.gov/gmd/ccgg/trends/index.html
-[gmd]: http://www.esrl.noaa.gov/gmd/about/disclaimer.html
+```sh
+./scripts/process.sh --source-dir archive
+```

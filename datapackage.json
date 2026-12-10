@@ -1,27 +1,60 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/update.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "co2-mm-mlo": {
+          "minRows": 500,
+          "key": "Date",
+          "dateField": "Date"
+        },
+        "co2-annmean-mlo": {
+          "minRows": 40,
+          "key": "Year",
+          "dateField": "Year"
+        },
+        "co2-gr-mlo": {
+          "minRows": 40,
+          "key": "Year",
+          "dateField": "Year"
+        },
+        "co2-mm-gl": {
+          "minRows": 500,
+          "key": "Date",
+          "dateField": "Date"
+        },
+        "co2-annmean-gl": {
+          "minRows": 40,
+          "key": "Year",
+          "dateField": "Year"
+        },
+        "co2-gr-gl": {
+          "minRows": 40,
+          "key": "Year",
+          "dateField": "Year"
+        }
+      }
+    }
+  },
   "name": "co2-ppm",
-  "title": "CO2 PPM - Trends in Atmospheric Carbon Dioxide",
-  "description": "Data are sourced from the US Government's Earth System Research Laboratory, Global Monitoring Division. Two main series are provided: the Mauna Loa series (which has the longest continuous series since 1958) and a Global Average series (a global average over marine surface sites).",
-  "homepage": "http://www.esrl.noaa.gov/gmd/ccgg/trends",
+  "title": "Atmospheric carbon dioxide: Mauna Loa and global trends",
+  "description": "Monthly and annual atmospheric CO2 concentrations and annual growth rates from NOAA Global Monitoring Laboratory, in parts per million (ppm).",
+  "homepage": "https://gml.noaa.gov/ccgg/trends/",
   "version": "0.1.0",
   "licenses": [
     {
-      "name": "ODC-PDDL-1.0",
-      "path": "http://opendatacommons.org/licenses/pddl/",
-      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+      "name": "US-PD",
+      "title": "NOAA public-domain data; see source terms",
+      "path": "https://gml.noaa.gov/about/disclaimer.html"
     }
   ],
   "sources": [
     {
-      "name": "Trends in Atmospheric Carbon Dioxide, Mauna Loa, Hawaii",
-      "path": "http://www.esrl.noaa.gov/gmd/ccgg/trends/index.html",
-      "title": "Trends in Atmospheric Carbon Dioxide, Mauna Loa, Hawaii"
-    },
-    {
-      "name": "Trends in Atmospheric Carbon Dioxide, Global",
-      "path": "http://www.esrl.noaa.gov/gmd/ccgg/trends/global.html",
-      "title": "Trends in Atmospheric Carbon Dioxide, Global"
+      "name": "NOAA Global Monitoring Laboratory",
+      "title": "Trends in Atmospheric Carbon Dioxide",
+      "path": "https://gml.noaa.gov/ccgg/trends/"
     }
   ],
   "resources": [
@@ -34,37 +67,51 @@
         "fields": [
           {
             "name": "Date",
-            "type": "date",
-            "description": "YYYY-MM-DD",
-            "format": "any"
+            "type": "yearmonth",
+            "description": "Calendar month, YYYY-MM",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Decimal Date",
             "type": "number",
-            "description": ""
+            "description": "Decimal representation of the observation date."
           },
           {
             "name": "Average",
             "type": "number",
-            "description": "The monthly mean CO2 mole fraction determined from daily averages. If there are missing days concentrated either early or late in the month, the monthly mean is corrected to the middle of the month using the average seasonal cycle. Missing months are denoted by -99.99."
-          },
-          {
-            "name": "Interpolated",
-            "type": "number",
-            "description": "Values from the average column and interpolated values where data are missing. Interpolated values are computed in two steps. First, we compute for each month the average seasonal cycle in a 7-year window around each monthly value. In this way the seasonal cycle is allowed to change slowly over time. We then determine the trend value for each month by removing the seasonal cycle; this result is shown in the trend column. Trend values are linearly interpolated for missing months. The interpolated monthly mean is then the sum of the average seasonal cycle value and the trend value for the missing month."
+            "description": "Monthly mean CO2 mole fraction (ppm)."
           },
           {
             "name": "Trend",
             "type": "number",
-            "description": "Seasonally corrected."
+            "description": "Seasonally adjusted CO2 mole fraction (ppm)."
           },
           {
             "name": "Number of Days",
             "type": "number",
-            "description": "-1 denotes no data for number of daily averages in the month."
+            "description": "Number of daily averages; -1 means unavailable."
+          },
+          {
+            "name": "Standard Deviation",
+            "type": "number",
+            "description": "Standard deviation of daily means (ppm); negative values flag unavailable or interpolated observations."
+          },
+          {
+            "name": "Uncertainty",
+            "type": "number",
+            "description": "Uncertainty of monthly mean (ppm); negative values flag unavailable or interpolated observations."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Date"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt"
+        }
+      ]
     },
     {
       "name": "co2-annmean-mlo",
@@ -77,7 +124,9 @@
             "name": "Year",
             "type": "year",
             "description": "",
-            "format": "any"
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Mean",
@@ -89,8 +138,15 @@
             "type": "number",
             "description": "The estimated uncertainty in the annual mean is the standard deviation of the differences of annual mean values determined independently by NOAA/ESRL and the Scripps Institution of Oceanography."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Year"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt"
+        }
+      ]
     },
     {
       "name": "co2-gr-mlo",
@@ -103,7 +159,9 @@
             "name": "Year",
             "type": "year",
             "description": "",
-            "format": "any"
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Annual Increase",
@@ -115,8 +173,15 @@
             "type": "number",
             "description": "Estimated from the standard deviation of the differences between monthly mean values determined independently by the Scripps Institution of Oceanography and by NOAA/ESRL."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Year"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_gr_mlo.txt"
+        }
+      ]
     },
     {
       "name": "co2-mm-gl",
@@ -127,27 +192,46 @@
         "fields": [
           {
             "name": "Date",
-            "type": "date",
-            "description": "YYYY-MM-DD",
-            "format": "any"
+            "type": "yearmonth",
+            "description": "Calendar month, YYYY-MM",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Decimal Date",
             "type": "number",
-            "description": ""
+            "description": "Decimal representation of the observation date."
           },
           {
             "name": "Average",
             "type": "number",
-            "description": ""
+            "description": "Monthly mean CO2 mole fraction (ppm)."
+          },
+          {
+            "name": "Average Uncertainty",
+            "type": "number",
+            "description": "Uncertainty of monthly mean (ppm)."
           },
           {
             "name": "Trend",
             "type": "number",
-            "description": ""
+            "description": "Seasonally adjusted CO2 mole fraction (ppm)."
+          },
+          {
+            "name": "Trend Uncertainty",
+            "type": "number",
+            "description": "Uncertainty of seasonally adjusted mean (ppm)."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Date"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_gl.txt"
+        }
+      ]
     },
     {
       "name": "co2-annmean-gl",
@@ -160,7 +244,9 @@
             "name": "Year",
             "type": "year",
             "description": "",
-            "format": "any"
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Mean",
@@ -172,8 +258,15 @@
             "type": "number",
             "description": "The uncertainty in the global annual mean is estimated using a monte carlo technique that computes 100 global annual averages, each time using a slightly different set of measurement records from the NOAA ESRL cooperative air sampling network.  The reported uncertainty is the mean of the standard deviations for each annual average using this technique. Please see Conway et al., 1994, JGR, vol. 99, no. D11. for a complete discussion."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Year"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt"
+        }
+      ]
     },
     {
       "name": "co2-gr-gl",
@@ -186,7 +279,9 @@
             "name": "Year",
             "type": "year",
             "description": "",
-            "format": "any"
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Annual Increase",
@@ -198,49 +293,45 @@
             "type": "number",
             "description": "The uncertainty in the global annual mean growth rate is estimated using a monte carlo technique that computes 100 time series of global annual growth rates, each time using measurement records from a different sampling of sites from the NOAA ESRL cooperative air sampling network. Each year has a different uncertainty. Please see Conway et al., 1994, JGR, vol. 99, no. D11. for a complete discussion. The last one or two years listed could have preliminary uncertainties set equal to the average uncertainty since 1980. Before 1980 the global growth rate has been approximated by taking the average of Mauna Loa and the South Pole, correcting for the offset between (MLO+SPO)/2 and the global Marine Boundary Layer, as described in Ballantyne et al, 2012."
           }
-        ]
-      }
+        ],
+        "primaryKey": "Year"
+      },
+      "sources": [
+        {
+          "title": "NOAA source text",
+          "path": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_gr_gl.txt"
+        }
+      ]
     }
   ],
   "views": [
     {
       "name": "keeling-curve",
-      "title": "Keeling Curve — Atmospheric CO₂ at Mauna Loa (1959–present)",
-      "description": "Annual mean CO₂ concentration measured at Mauna Loa Observatory, Hawaii — the longest continuous record of atmospheric CO₂. Concentrations have risen from 316 ppm in 1959 to over 420 ppm today. The 350 ppm line marks the level many scientists consider the safe upper limit; 400 ppm was first crossed in 2013.",
-      "resources": ["co2-annmean-mlo"],
+      "title": "Keeling Curve \u2014 Atmospheric CO\u2082 at Mauna Loa (1959\u2013present)",
+      "description": "Annual mean CO2 concentration in parts per million, from the NOAA Mauna Loa series.",
+      "resources": [
+        "co2-annmean-mlo"
+      ],
       "specType": "plot",
       "spec": {
         "height": 400,
         "marginLeft": 60,
-        "x": { "label": "Year", "tickFormat": ".0f" },
-        "y": { "label": "CO₂ Concentration (ppm)", "grid": true },
+        "x": {
+          "label": "Year",
+          "tickFormat": ".0f"
+        },
+        "y": {
+          "label": "CO\u2082 Concentration (ppm)",
+          "grid": true
+        },
         "marks": [
           {
-            "type": "ruleY",
-            "staticData": [{ "y": 350 }],
-            "y": "y", "stroke": "#16a34a", "strokeDasharray": "4,4", "tip": false
-          },
-          {
-            "type": "ruleY",
-            "staticData": [{ "y": 400 }],
-            "y": "y", "stroke": "#dc2626", "strokeDasharray": "4,4", "tip": false
-          },
-          {
-            "type": "text",
-            "staticData": [{ "x": 1960, "y": 352, "label": "350 ppm (safe limit)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#16a34a", "fontSize": 11, "textAnchor": "start"
-          },
-          {
-            "type": "text",
-            "staticData": [{ "x": 1960, "y": 402, "label": "400 ppm (crossed 2013)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#dc2626", "fontSize": 11, "textAnchor": "start"
-          },
-          {
             "type": "line",
-            "x": "Year", "y": "Mean",
-            "stroke": "#0369a1", "strokeWidth": 2, "tip": true
+            "x": "Year",
+            "y": "Mean",
+            "stroke": "#0369a1",
+            "strokeWidth": 2,
+            "tip": true
           }
         ]
       }
@@ -257,7 +348,7 @@
         "group": "Date",
         "series": [
           "Average",
-          "Interpolated"
+          "Trend"
         ]
       }
     },
@@ -277,5 +368,6 @@
       }
     }
   ],
-  "collection": "climate-change"
+  "collection": "climate-change",
+  "status": "monitored"
 }

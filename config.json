@@ -1,0 +1,9 @@
+{
+  "contentExclude": [
+    "archive/",
+    "scripts/",
+    ".github/",
+    "AGENTS.md",
+    "UPDATE_SCRIPT_MAINTENANCE_REPORT.md"
+  ]
+}
