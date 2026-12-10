@@ -338,33 +338,103 @@
     },
     {
       "name": "graph",
-      "title": "Trends in Atmospheric Carbon Dioxide",
+      "title": "Monthly CO\u2082 at Mauna Loa: the seasonal cycle around the trend",
       "resources": [
         "co2-mm-mlo"
       ],
-      "specType": "simple",
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "Average",
-          "Trend"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "fold": [
+              "Average",
+              "Trend"
+            ],
+            "as": [
+              "Series",
+              "ppm"
+            ]
+          },
+          {
+            "filter": "datum.ppm > 0"
+          },
+          {
+            "calculate": "datum.Series == 'Average' ? 'Monthly average' : 'Trend (seasonal cycle removed)'",
+            "as": "Measure"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.2
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "ppm",
+            "type": "quantitative",
+            "scale": {
+              "zero": false
+            },
+            "axis": {
+              "title": "Parts per million"
+            }
+          },
+          "color": {
+            "field": "Measure",
+            "type": "nominal",
+            "title": null,
+            "legend": {
+              "orient": "bottom"
+            }
+          }
+        }
       }
     },
     {
       "name": "growth-rate",
-      "title": "Growth rate of Carbon Dioxide",
+      "title": "How fast CO\u2082 is rising: annual increase at Mauna Loa",
       "resources": [
         "co2-gr-mlo"
       ],
-      "specType": "simple",
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "Year",
-        "series": [
-          "Annual Increase"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 300,
+        "mark": {
+          "type": "bar",
+          "color": "#0369a1"
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "Annual Increase",
+            "type": "quantitative",
+            "axis": {
+              "title": "ppm a year"
+            }
+          }
+        }
       }
     }
   ],
