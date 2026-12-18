@@ -40,7 +40,7 @@
   },
   "name": "co2-ppm",
   "title": "Atmospheric carbon dioxide: Mauna Loa and global trends",
-  "description": "Monthly and annual atmospheric CO2 concentrations and annual growth rates from NOAA Global Monitoring Laboratory, in parts per million (ppm).",
+  "description": "Atmospheric CO₂ averaged 427 ppm at Mauna Loa in 2025, up from 316 ppm in 1959, and is rising about 2.5 ppm a year, three times the pace of the 1960s. Monthly and annual concentrations and annual growth rates for Mauna Loa and the global average, from NOAA's Global Monitoring Laboratory.",
   "homepage": "https://gml.noaa.gov/ccgg/trends/",
   "version": "0.1.0",
   "licenses": [
@@ -321,7 +321,7 @@
           "tickFormat": ".0f"
         },
         "y": {
-          "label": "CO\u2082 Concentration (ppm)",
+          "label": "CO₂ Concentration (ppm)",
           "grid": true
         },
         "marks": [
@@ -329,7 +329,7 @@
             "type": "line",
             "x": "Year",
             "y": "Mean",
-            "stroke": "#0369a1",
+            "stroke": "#111827",
             "strokeWidth": 2,
             "tip": true
           }
@@ -338,7 +338,7 @@
     },
     {
       "name": "graph",
-      "title": "Monthly CO\u2082 at Mauna Loa: the seasonal cycle around the trend",
+      "title": "Each year CO₂ swings about 6 ppm with the seasons, around a trend that only rises",
       "resources": [
         "co2-mm-mlo"
       ],
@@ -395,6 +395,16 @@
             "title": null,
             "legend": {
               "orient": "bottom"
+            },
+            "scale": {
+              "domain": [
+                "Monthly average",
+                "Trend (seasonal cycle removed)"
+              ],
+              "range": [
+                "#8b929d",
+                "#111827"
+              ]
             }
           }
         }
@@ -402,7 +412,7 @@
     },
     {
       "name": "growth-rate",
-      "title": "How fast CO\u2082 is rising: annual increase at Mauna Loa",
+      "title": "CO₂ is rising about 2.5 ppm a year, three times as fast as in the 1960s",
       "resources": [
         "co2-gr-mlo"
       ],
@@ -413,7 +423,7 @@
         "height": 300,
         "mark": {
           "type": "bar",
-          "color": "#0369a1"
+          "color": "#111827"
         },
         "encoding": {
           "x": {

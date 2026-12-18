@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/co2-ppm"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Monthly and annual atmospheric carbon dioxide concentrations and annual growth rates from NOAA Global Monitoring Laboratory. The two series cover Mauna Loa and the global marine surface average. Concentrations are dry-air mole fractions, expressed as parts per million (ppm).
+Atmospheric CO₂ averaged 427 ppm at Mauna Loa in 2025, up from 316 ppm in 1959, and is rising about 2.5 ppm a year, three times the pace of the 1960s. Monthly and annual atmospheric carbon dioxide concentrations and annual growth rates from NOAA Global Monitoring Laboratory. The two series cover Mauna Loa and the global marine surface average. Concentrations are dry-air mole fractions, expressed as parts per million (ppm).
 
 ## What stands out
 
