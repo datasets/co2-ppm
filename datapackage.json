@@ -307,8 +307,8 @@
   "views": [
     {
       "name": "keeling-curve",
-      "title": "Keeling Curve \u2014 Atmospheric CO\u2082 at Mauna Loa (1959\u2013present)",
-      "description": "Annual mean CO2 concentration in parts per million, from the NOAA Mauna Loa series.",
+      "title": "Atmospheric CO₂ has risen from 316 ppm in 1959 to 427 ppm in 2025",
+      "description": "Annual mean CO₂ concentration at Mauna Loa, in parts per million.",
       "resources": [
         "co2-annmean-mlo"
       ],
