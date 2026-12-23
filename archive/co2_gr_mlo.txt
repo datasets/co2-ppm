@@ -4,17 +4,18 @@
 # These data are made freely available to the public and the scientific
 # community in the belief that their wide dissemination will lead to
 # greater understanding and new scientific insights. To ensure that GML
-# receives fair credit for their work please include relevant citation
-# text in publications. We encourage users to contact the data providers,
-# who can provide detailed information about the measurements and
-# scientific insight.  In cases where the data are central to a
-# publication, coauthorship for data providers may be appropriate.
+# and partner labs (INSTAAR) receive fair credit for their work
+# please include relevant citation text in publications. We encourage
+# users to contact the data providers, who can provide detailed
+# information about the measurements and scientific insight.  In cases
+# where the data are central to a publication, coauthorship for data
+# providers may be appropriate.
 # 
 # 
 # 
 # Contact:  Xin Lan (xin.lan@noaa.gov)
 # 
-# File Creation: Thu Nov 19 14:14:39 2026
+# File Creation: Wed Dec 16 14:31:08 2026
 # 
 # 
 # --------------------------------------------------------------------
@@ -72,7 +73,7 @@
   1982        0.86        0.11
   1983        2.36        0.11
   1984        1.51        0.11
-  1985        1.22        0.11
+  1985        1.21        0.11
   1986        1.47        0.11
   1987        2.06        0.11
   1988        2.24        0.11
@@ -109,7 +110,7 @@
   2019        2.49        0.11
   2020        2.30        0.11
   2021        2.35        0.11
-  2022        1.84        0.11
-  2023        3.32        0.11
+  2022        1.85        0.11
+  2023        3.31        0.11
   2024        3.33        0.11
   2025        2.23        0.11
