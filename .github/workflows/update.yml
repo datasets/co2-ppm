@@ -1,7 +1,7 @@
 name: Update Data from NOAA
 on:
   schedule:
-    - cron: "0 0 1 * *"
+    - cron: "0 9 8,22 * *"  # NOAA posts the previous month in the first week; the 22nd catches a late update
   workflow_dispatch:
 
 permissions:
